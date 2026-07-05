@@ -1,0 +1,220 @@
+<html>
+    <head>
+        <style>
+            #character{
+                filter: hue-rotate(180deg),brightness(100);
+                position: fixed;
+                left:45%;
+                top:45%;
+                opacity: 200%;
+                scale: 2;
+            }
+            #characterBg{
+                filter: hue-rotate(180deg),brightness(100);
+                background-color: rgb(64, 132, 92);
+                position: fixed;
+                left:41.5%;
+                top:25%;
+                opacity: 100%;
+                width: 240px;
+                height: 400px;
+                scale: 2;
+            }
+            #hat{
+                filter: hue-rotate(180deg),brightness(100);
+                position: fixed;
+                left:45%;
+                top:45%;
+                opacity: 200%;
+                scale: 2.50;
+                z-index: 100;
+            }
+             #npc1{
+                filter: hue-rotate(180deg),brightness(1);
+                position: fixed;
+                left:350px;
+                bottom:450px;
+            }
+            #map{
+                position: fixed;
+                bottom:-680px;
+                left:0px;
+            }
+            button{
+                z-index: 300;
+                background:linear-gradient(white,black);
+                cursor: pointer;
+            }
+            .brilho{
+                mask-image: linear-gradient(rgb(255, 255, 255),rgb(255, 255, 255));
+                filter:brightness(1);
+                mask:luminance;
+                mix-blend-mode:multiply; 
+                background:white;
+
+            }
+            #map2{
+                position: fixed;
+                bottom:0px;
+                left:1800px;
+            }
+            .customize tr{
+                align-self: center;
+                width: 100px;
+                z-index: 9000;
+                background-color: rgb(64, 132, 92);
+
+            }
+            .customize2 tr{
+                align-self: center;
+                width: 100px;
+                z-index: 9000;
+                background-color: rgb(64, 132, 92);
+
+            }
+            .customize{
+                height: 100px;width: 500px;
+                z-index: 900;
+                align-items: baseline;
+                position: fixed;
+                left: 35%;
+                gap:10px;
+                display:grid;
+            }
+            .customize2{
+                height: 100px;width: 500px;
+                z-index: 900;
+                align-items: baseline;
+                position: fixed;
+                left: 35%;
+                top:60%;
+                gap:10px;
+                display:grid;
+            }
+            #perca{
+                mask-image: linear-gradient(rgb(255, 255, 255),rgb(255, 255, 255));
+                filter:brightness(1);
+                mask:luminance;
+                mix-blend-mode:multiply; 
+                background:rgb(0, 0, 0);
+                width: 100%;
+                height: 100%;
+                z-index: 9100;
+                opacity:100%;
+            }
+            #blackScreen{
+                background:rgb(255, 255, 255);
+                position:fixed;
+                width: 100%;
+                height: 100%;
+                z-index: 9000;
+                visibility: hidden;
+            }
+            body{
+                background: url("Sprites/background.gif");
+                background-repeat: repeat;
+                background-size: 50%;
+            }
+        </style>
+    </head>
+    <body>
+        <table class="customize">
+            <tr>
+            <td><h3>Vermelho</h3><button onclick="colorir(0)" > <img src="Sprites/Idle.gif" class="brilho"width="60px" height="90px" style="filter: hue-rotate(0deg);mix-blend-mode: multiply;"></img></button></td>
+            <td><h3>Marrom</h3><button onclick="colorir(60)" ><img src="Sprites/Idle.gif" class="brilho"width="60px" height="90px"style="filter: hue-rotate(60deg);mix-blend-mode: multiply;"></img></button></td>
+            <td><h3>Azul</h3><button onclick="colorir(180)" ><img src="Sprites/Idle.gif" class="brilho"width="60px" height="90px"style="filter: hue-rotate(180deg);mix-blend-mode: multiply;"></img></button></td>
+            <td><h3>Rosa</h3><button onclick="colorir(300)" ><img src="Sprites/Idle.gif" class="brilho"width="60px" height="90px"style="filter: hue-rotate(300deg);mix-blend-mode: multiply;"></img></button></td>
+             <td><h3>Verde</h3><button onclick="colorir(120)" ><img src="Sprites/Idle.gif" class="brilho"width="60px" height="90px"style="filter: hue-rotate(120deg);mix-blend-mode: multiply;"></img></button></td>
+            <td><h3>cientista</h3><button onclick="colorir(250)" ><img src="Sprites/Idle.gif" class="brilho"width="60px" height="90px"style="filter: hue-rotate(250deg);mix-blend-mode: multiply;"></img></button></td>
+            </tr>
+            <tr>
+            <td><h3>Cinza</h3><button onclick="colorir(0.5)" > <img src="Sprites/Idle.gif" class="brilho"width="60px" height="90px" style="filter: grayscale(1);mix-blend-mode: multiply;"></img></button></td>
+            <td><h3>Colorido</h3><button onclick="colorir(0.6)" > <img src="Sprites/Idle.gif" id="btCor"class="brilho"width="60px" height="90px" style="mix-blend-mode: multiply;"></img></button></td>
+            </tr>
+        </table>
+        <table class="customize2">
+            <tr>
+                <td><button onclick="nextColHat()">proxima cor de chapeu</button></td>
+                 <td><button onclick="resetColHat()">resetar cor de chapeu</button></td>
+            </tr>
+            <tr>
+            <td><h3>Sem Acessório</h3><button onclick="chapeu(0)" > <img src="Sprites/Acessorios/hat0.png" class="brilho"width="60px" height="90px" style="filter: hue-rotate(0deg);mix-blend-mode: multiply;"></img></button></td>
+            <td><h3>Coroa dominó Azul</h3><button onclick="chapeu(1)" ><img src="Sprites/Acessorios/hat1.png" class="brilho"width="60px" height="90px"style="filter: hue-rotate(0deg);scale:1;"></img></button></td>
+            <td><h3>Chapéu azul</h3><button onclick="chapeu(2)" ><img src="Sprites/Acessorios/hat2.png" class="brilho"width="60px" height="90px"style="filter: hue-rotate(0deg);"></img></button></td>
+            <td><h3>Nenem</h3><button onclick="chapeu(3)" ><img src="Sprites/Acessorios/hat3.png" class="brilho"width="60px" height="90px"style="filter: hue-rotate(0deg);"></img></button></td>
+             <td><h3>Gorro</h3><button onclick="chapeu(4)" ><img src="Sprites/Acessorios/hat4.png" class="brilho"width="60px" height="90px"style="filter: hue-rotate(0deg);mix-blend-mode: multiply;"></img></button></td>
+            <td><h3>queijo</h3><button onclick="chapeu(5)" ><img src="Sprites/Acessorios/hat5.png" class="brilho"width="60px" height="90px"style="filter: hue-rotate(0deg);mix-blend-mode: multiply;"></img></button></td>
+            </tr>
+            <tr>
+            <td><h3>Coroa</h3><button onclick="chapeu(6)" > <img src="Sprites/Acessorios/hat6.png" class="brilho"width="60px" height="90px" style="filter: hue-rotate(0deg);mix-blend-mode: multiply;"></img></button></td>
+            <td><h3>TopHat</h3><button onclick="chapeu(7)" ><img src="Sprites/Acessorios/hat7.png" class="brilho"width="60px" height="90px"style="filter: hue-rotate(0deg);scale:1;"></img></button></td>
+            <td><h3>Chapeu de Aniversario </h3><button onclick="chapeu(8)" ><img src="Sprites/Acessorios/hat8.png" class="brilho"width="60px" height="90px"style="filter: hue-rotate(0deg);"></img></button></td>
+            <td><h3>Ovo Frito</h3><button onclick="chapeu(9)" ><img src="Sprites/Acessorios/hat9.png" class="brilho"width="60px" height="90px"style="filter: hue-rotate(0deg);"></img></button></td>
+             <td><h3>Planta</h3><button onclick="chapeu(10)" ><img src="Sprites/Acessorios/hat10.png" class="brilho"width="60px" height="90px"style="filter: hue-rotate(0deg);mix-blend-mode: multiply;"></img></button></td>
+            <td><h3>Papel higienico</h3><button onclick="chapeu(11)" ><img src="Sprites/Acessorios/hat11.png" class="brilho"width="60px" height="90px"style="filter: hue-rotate(0deg);mix-blend-mode: multiply;"></img></button></td>
+            </tr>
+        </table>
+        <div id="characterBg"></div>
+         <img src="Sprites/Acessorios/hat1.png" id="hat" class=""width="60px" height="120px"></img>
+        <img src="Sprites/Idle.gif" id="character" class="brilho"width="60px" height="90px"></img>
+        <a>Pronto</a>
+        <script type="text/javascript">
+            let char=document.getElementById("character")
+            let atualKey=0
+            let color=localStorage.getItem("Color")
+            let HatColor=localStorage.getItem("HatColor")
+            let hat=localStorage.getItem("hat")
+            if(color==null){localStorage.setItem("Color","250");window.location.reload}
+            if(hat==null){localStorage.setItem("hat","0");window.location.reload}
+            if(HatColor==null){localStorage.setItem("HatColor","0");window.location.reload}
+            char.style.filter="hue-rotate("+color+"deg)"
+            function colorir(cor){
+                localStorage.setItem("Color",cor)
+                color=localStorage.getItem("Color")
+            }
+            function chapeu(HatId){
+                 document.getElementById("hat").src="Sprites/Acessorios/hat"+HatId+".png"
+                localStorage.setItem("hat",HatId)
+                window.location.reload()
+            }
+            function nextColHat(){
+                let nextColor=Number(localStorage.getItem("HatColor"))+22.5
+                if(nextColor>360){nextColor=0}
+                localStorage.setItem("HatColor",String(nextColor))
+                HatColor=nextColor
+
+            }
+            function resetColHat(){
+                localStorage.setItem("HatColor",String(0))
+                HatColor=0
+            }
+            function chapeuColorir(hatCol){
+                localStorage.setItem("HatColor",hatCol)
+            }
+            window.setInterval(()=>{
+                document.getElementById("hat").src="Sprites/Acessorios/hat"+hat+".png"
+                document.getElementById("hat").style.filter="hue-rotate("+HatColor+"deg)"
+                if(color=="0.5"){
+                     char.style.filter="hue-rotate("+"0"+"deg) grayscale(1)"
+                }else{
+                     char.style.filter="hue-rotate("+color+"deg)"
+                }
+            },50)
+            let corAtual=0
+            window.setInterval(()=>{
+                let rcor=Math.random()*360
+                if(color==0.6){
+                    corAtual=corAtual+12.5
+                    if(corAtual>360){corAtual=0}
+                     char.style.filter="hue-rotate("+corAtual+"deg)"
+                     document.getElementById("btCor").style.filter="hue-rotate("+corAtual+"deg)"
+                }else{
+                    corAtual=corAtual+12.5
+                    if(corAtual>360){corAtual=0}
+                    document.getElementById("btCor").style.filter="hue-rotate("+corAtual+"deg)"
+                }
+            },50)
+
+        </script>
+    </body>
+</html>

@@ -1,0 +1,893 @@
+<html>
+    <head>
+        <style>
+            #character{
+                filter: hue-rotate(180deg),brightness(100);
+                position: fixed;
+                left:45%;
+                top:45%;
+                opacity: 200%;
+            }
+            #roupa{
+                filter: hue-rotate(180deg),brightness(100);
+                position: fixed;
+                left:45%;
+                top:45%;
+                opacity: 200%;
+            }
+            #hat{
+                filter: hue-rotate(180deg),brightness(100);
+                position: fixed;
+                left:45%;
+                top:45%;
+                opacity: 200%;
+                scale: 1.25;
+            }
+            #hatNpc1{
+                filter: hue-rotate(180deg),brightness(100);
+                position: fixed;
+                opacity: 200%;
+                scale: 1.25;
+            }
+            #hatNpc2{
+                filter: hue-rotate(180deg),brightness(100);
+                position: fixed;
+                opacity: 200%;
+                scale: 1.25;
+            }
+            #hatNpc3{
+                filter: hue-rotate(180deg),brightness(100);
+                position: fixed;
+                opacity: 200%;
+                scale: 1.25;
+            }
+             #npc1{
+                filter: hue-rotate(180deg),brightness(1);
+                position: fixed;
+                left:350px;
+                bottom:450px;
+            }
+            #npc2{
+                filter: hue-rotate(180deg),brightness(1);
+                position: fixed;
+                left:350px;
+                bottom:450px;
+            }
+            #npc3{
+                filter: hue-rotate(180deg),brightness(1);
+                position: fixed;
+                left:350px;
+                bottom:450px;
+            }
+            #map{
+                position: fixed;
+                bottom:-680px;
+                left:0px;
+            }
+            #map7{
+                position: fixed;
+                bottom:-890px;
+                left:-2780px;
+                scale: 0.5;
+            }
+            button{
+                z-index: 300;
+                background:linear-gradient(white,black);
+            }
+            .brilho{
+                mask-image: linear-gradient(to bottom, #fff 100%,#fff 100%);
+                mask-composite: luminance;
+                filter:brightness(1);
+                mix-blend-mode:multiply; 
+
+            }
+
+            #map2{
+                position: fixed;
+                bottom:100px;
+                left:2100px;
+                scale:1.5;
+                width: 900px;
+            }
+            #map3{
+                position: fixed;
+                bottom:-512px;
+                left:2100px;
+                scale:1.5;
+                width: 900px;
+            }
+            #map5{
+                position: fixed;
+                bottom:-1224px;
+                left:2100px;
+                scale:1.5;
+                width: 900px;
+            }
+            #map4{
+                position: fixed;
+                bottom:-512px;
+                left:3212px;
+                scale:1;
+                width: 900px;
+            }
+             #map6{
+                position: fixed;
+                bottom:-3100px;
+                left:-1800px;
+                scale: 1.5;
+            }
+            .customize tr{
+                align-self: center;
+                width: 100px;
+                z-index: 9000;
+
+            }
+            .customize{
+                height: 100px;width: 500px;
+                z-index: 900;
+                align-items: baseline;
+                position: fixed;
+                left: 35%;
+                gap:10px;
+                display:grid;
+                visibility: hidden;
+            }
+            #perca{
+                mask-image: linear-gradient(rgb(255, 255, 255),rgb(255, 255, 255));
+                filter:brightness(1);
+                mask:luminance;
+                mix-blend-mode:multiply; 
+                background:rgb(0, 0, 0);
+                width: 100%;
+                height: 100%;
+                z-index: 9100;
+                opacity:100%;
+            }
+            #blackScreen{
+                background:rgb(255, 255, 255);
+                position:fixed;
+                width: 100%;
+                height: 100%;
+                z-index: 9000;
+                visibility: hidden;
+            }
+            body{
+                background:url("Sprites/estrelas.png");
+            }
+            .task1{
+                height: 500px;width: 1000px;
+                z-index: 900;
+                align-items: baseline;
+                position: fixed;
+                left: 20%;
+                top: 20%;
+                gap:10px;
+                display:grid;
+                background: url("Sprites/Tasks/Task1Interface.png");
+                background-size:cover;
+                text-decoration-color: green;
+                visibility: hidden;
+            }
+            .task2{
+                height: 1000px;width: 1000px;
+                z-index: 900;
+                align-items: baseline;
+                position: fixed;
+                left: 20%;
+                top: 0%;
+                scale: 0.75;
+                gap:10px;
+                display:grid;
+                background: url("Sprites/Tasks/asteroitdes.png");
+                background-size:cover;
+                text-decoration-color: green;
+                visibility: hidden;
+                cursor: url("Sprites/Tasks/asteroitdesCursor.png"), auto;
+            }
+            .task1 tr{
+                align-self: center;
+                width: 100px;
+                z-index: 9000;
+
+            }
+            .task2 tr{
+                align-self: center;
+                width: 100px;
+                z-index: 9000;
+                mix-blend-mode: multiply;
+                background: none;
+                border: none;
+                position: fixed;
+            }
+            button{
+                cursor:pointer;
+            }
+            #pontoScreen{
+                z-index: 9000;
+                position: fixed;
+                color: yellow;
+                font:bolder,larger;
+                scale: 2;
+                left: 5%;
+            }
+             #poScreen{
+                z-index: 9000;
+                position: fixed;
+                color: gainsboro;
+                font:bolder,larger;
+                scale: 2;
+                left: 5%;
+                top:5%;
+            }
+            .asteroid1{
+                align-self: center;
+                width: 100px;
+                z-index: 9000;
+                mix-blend-mode: multiply;
+                background: none;
+                border: none;
+                position: fixed;
+                animation: asteroidRun1 1000ms linear infinite;
+            }
+            .asteroid2{
+                align-self: center;
+                width: 100px;
+                z-index: 9000;
+                mix-blend-mode: multiply;
+                background: none;
+                border: none;
+                position: fixed;
+                animation: asteroidRun2 1000ms linear infinite;
+            }
+            .asteroid3{
+                align-self: center;
+                width: 100px;
+                z-index: 9000;
+                mix-blend-mode: multiply;
+                background: none;
+                border: none;
+                position: fixed;
+                animation: asteroidRun3 1000ms linear infinite;
+            }
+            @keyframes asteroidRun1{
+                from{
+                    left: 0;
+                    top:0;
+                    transform: rotate(0deg);
+                }
+                to{
+                    left: 80%;
+                    top:80%;
+                    transform: rotate(45deg);
+                }
+            }
+             @keyframes asteroidRun2{
+                from{
+                    left: 0%;
+                    top:80%;
+                    transform: rotate(45deg);
+                }
+                to{
+                    left: 80%;
+                    top:0%;
+                    transform: rotate(360deg);
+                }
+            }
+            @keyframes asteroidRun3{
+                from{
+                    left: 80%;
+                    top:80%;
+                }
+                to{
+                    left: 80%;
+                    top:0%
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <table style="border:1px solid #333;"class="customize">
+            <tr>
+            <td><h3>Vermelho</h3><button onclick="colorir(0)" > <img src="Sprites/Idle.gif" class="brilho"width="60px" height="90px" style="filter: hue-rotate(0deg);mix-blend-mode: multiply;"></img></button></td>
+            <td><h3>Marrom</h3><button onclick="colorir(60)" ><img src="Sprites/Idle.gif" class="brilho"width="60px" height="90px"style="filter: hue-rotate(60deg);mix-blend-mode: multiply;"></img></button></td>
+            <td><h3>Azul</h3><button onclick="colorir(180)" ><img src="Sprites/Idle.gif" class="brilho"width="60px" height="90px"style="filter: hue-rotate(180deg);mix-blend-mode: multiply;"></img></button></td>
+            <td><h3>Rosa</h3><button onclick="colorir(300)" ><img src="Sprites/Idle.gif" class="brilho"width="60px" height="90px"style="filter: hue-rotate(300deg);mix-blend-mode: multiply;"></img></button></td>
+             <td><h3>Verde</h3><button onclick="colorir(120)" ><img src="Sprites/Idle.gif" class="brilho"width="60px" height="90px"style="filter: hue-rotate(120deg);mix-blend-mode: multiply;"></img></button></td>
+            <td><h3>cientista</h3><button onclick="colorir(250)" ><img src="Sprites/Idle.gif" class="brilho"width="60px" height="90px"style="filter: hue-rotate(250deg);mix-blend-mode: multiply;"></img></button></td>
+            </tr>
+        </table>
+        <table style="border:1px solid #333;"class="task1"id="task1">
+            <td><br><br><br><br><br><br><br><br><br><br></td>
+            <tr>
+                <td><img src="Sprites/Acessorios/hat0.png"></img></td>
+                <td><button onclick="concluirTask1(5)"><img src="Sprites/Tasks/Task1Button.png"></img></button></td>
+                <td><button><img src="Sprites/Tasks/Task1Button.png" style="filter: hue-rotate(60deg);"></img></button></td>
+                <td><button><img src="Sprites/Tasks/Task1Button.png" style="filter: hue-rotate(250deg);"></img></td>
+            </tr>
+        </table>
+        <table style="border:none;"class="task2"id="task2">
+            <td><br><br><br><br><br><br><br><br><br><br></td>
+            <tr>
+                <td><img src="Sprites/Acessorios/hat0.png"></img></td>
+                <td class="asteroid1"><button onclick="concluirTask2(20)"><img src="Sprites/Tasks/asteroidesAlvo.png" class="asteroid"></img></button></td>
+                <td class="asteroid2"><button onclick="concluirTask2(20)"><img src="Sprites/Tasks/asteroidesAlvo.png" style="filter: hue-rotate(0deg);"></img></button></td>
+                <td class="asteroid3"><button onclick="concluirTask2(20)"><img src="Sprites/Tasks/asteroidesAlvo.png" style="filter: hue-rotate(0deg);"></img></td>
+            </tr>
+        </table>
+        <p id="pontoScreen">$999</p>
+        <p id="poScreen">$999</p>
+        <img src="Sprites/cafeteria.png" width="100%" height="200%" id="map" style="left:0px;bottom:-690px;"></img>
+          <img src="Sprites/downOfSkeld.png" width="200%" height="200%" id="map6" style="left:-1800px;bottom:-2840px;"></img>
+          <img src="Sprites/medbay.png" width="200%" height="200%" id="map7" style="left:-2780px;bottom:-870px;"></img>
+        <img src="Sprites/armas.png" width="35%" height="60%" id="map2" style="left:2100px;bottom:100px;"></img>
+        <img src="Sprites/corredores/corredor0.png" width="35%" height="60%" id="map3" style="left:2100px;bottom:-612px;"></img>
+        <img src="Sprites/corredores/corredor1.png" width="35%" height="60%" id="map5" style="left:2100px;bottom:-1224px;"></img>
+        <img src="Sprites/navegacao.png" width="35%" height="60%" id="map4" style="left:3212px;bottom:-612px;"></img>
+        <img src="Sprites/Idle.gif" id="character" class="brilho"width="60px" height="90px"></img>
+        <img src="Sprites/Roupas/Roupa1Idle.gif" id="roupa" class=""width="70px" height="90px"></img>
+        <img src="Sprites/Acessorios/hat1.png" id="hat" class=""width="60px" height="120px"></img>
+        <img src="Sprites/Acessorios/hat1.png" id="hatNpc1" class=""width="60px" height="120px"></img>
+        <img src="Sprites/Acessorios/hat1.png" id="hatNpc2" class=""width="60px" height="120px"></img>
+        <img src="Sprites/Acessorios/hat1.png" id="hatNpc3" class=""width="60px" height="120px"></img>
+        <img src="Sprites/Idle.gif" id="npc1" class="brilho"width="60px" height="90px" style="left:350px;bottom:350px;"><h3 style="position: fixed ; z-index: 200;color: white;" id="nickNpc">ADS</h3></img>
+        <img src="Sprites/Idle.gif" id="npc2" class="brilho"width="60px" height="90px" style="left:350px;bottom:350px;"><h3 style="position: fixed ; z-index: 200;color: white;" id="nickNpc2">ASD</h3></img>
+        <img src="Sprites/Idle.gif" id="npc3" class="brilho"width="60px" height="90px" style="left:350px;bottom:350px;"><h3 style="position: fixed ; z-index: 200;color: white;" id="nickNpc3">ASD</h3></img>
+        <div id="blackScreen"><img src="Sprites/perdeu.png" id="perca"></img></div>
+        <script type="text/javascript">
+            let char=document.getElementById("character")
+            let npc1=document.getElementById("npc1")
+            let atualKey=0
+            let roupa=document.getElementById("roupa")
+            let hitbox1=[-250,250,-690,-330]///esquerda,direita,cima,baixo mesa de botao vermelho
+            let hitbox2=[-65536,65536,-65536,-1217]///esquerda,direita,cima,baixo a parte superior de cima
+            let hitbox3=[-470,-1900,-65536,-720]///canto superior da sala de armas
+            let hitbox4=[-470,-1710,-440,930]///cantoinferior da sala de armas
+            let hitbox5=[1450,530,-65536,-620]//canto superior do corredor da medbay
+            let hitbox6=[1450,530,-440,850]//canto inferior do corredor da medbay
+            let hitbox7=[-2030,-65536,-65536,60]//limite da sala de armas
+            let hitbox8=[-2020,-65536,150,65536]//limite da navegacao
+            let hitbox9=[570,40,270,930]//encontro entre cafeteria,eletrica e armazem
+            let hitbox10=[750,360,330,1930]//parede eletrica--->armazem
+            let hitbox11=[-330,-1100,300,1540]//parede admin---armazem
+            let hitbox12=[-300,-65536,1720,65536]//parede do armazem até a direita inferior
+            let hitbox13=[65536,580,2150,65536]//parede ate o sul do corredor da eletrica
+            let hitbox14=[1090,750,1670,1970]//parede eletrica > corredor da eletrica
+            let hitbox15=[1470,1260,340,1960]//parede eletrica > seguranca
+            let hitbox16=[1510,750,870,340]//topo da eletrica
+            let hitbox17=[1300,880,1130,1400]//centro da eletrica
+            let hitbox18=[1940,1450,1220,1770]// baixo da seguranca>topo do corredor da eletrica
+            let hitbox19=[3090,2030,1530,2030]//motor inferior+parede do canto inferior direito da sala do reator
+            let hitbox20=[2130,1810,1010,1460]//parede encontro seguranca, motor inferior e corredor
+            let hitbox21=[2500,2290,1000,1430]//parede encontro reator, corredor e motor inferior
+            let task1=[180,490,-1040,-630]//task no notebook da cafeteria
+            let task2=[-1650,-2030,-710,-440]//task na artilharia das armas
+            let tasks=[0,0,0,0,0,0,0]
+            let color=localStorage.getItem("Color")
+            let hat=localStorage.getItem("hat")
+            let pontos=localStorage.getItem("pontos")
+            let roupaIndex=localStorage.getItem("roupa")
+            let HatColor=localStorage.getItem("HatColor") 
+            let controle=false
+            let speed=10
+            if(color==null){localStorage.setItem("Color","250");window.location.reload}
+            if(hat==null){localStorage.setItem("hat","0");window.location.reload}
+            if(pontos==null){localStorage.setItem("pontos","0");window.location.reload}
+            if(HatColor==null){localStorage.setItem("HatColor","0");window.location.reload}
+             if(roupaIndex==null){localStorage.setItem("roupa","0");window.location.reload}
+            char.style.filter="hue-rotate("+color+"deg)"
+            document.getElementById("task1").style.filter="hue-rotate("+color+"deg)"
+            function colorir(cor){
+                localStorage.setItem("Color",cor)
+                color=localStorage.getItem("Color")
+            }
+            window.addEventListener("keydown",(e)=>{
+                atualKey=e.key
+                atualKey=String(atualKey).toUpperCase()
+                controle=true
+                roupa.style.scale=1.3
+                roupa.style.top="44.5%"
+
+                    if (atualKey=="A" || atualKey=="ARROWLEFT"){
+                    atualKey="A"
+                    if(char.src.indexOf("Sprites/Esquerda.gif")==-1){ char.src="Sprites/Esquerda.gif"}
+                    if(roupa.src.indexOf("Sprites/Roupas/Roupa"+roupaIndex+"Esquerda.gif")==-1){roupa.src="Sprites/Roupas/Roupa"+roupaIndex+"Esquerda.gif"}
+                    roupa.style.width="65px"
+                    document.getElementById("map").style.left=String(Number(document.getElementById("map").style.left.split("px")[0])+speed)+'px'
+                    document.getElementById("map2").style.left=String(Number(document.getElementById("map2").style.left.split("px")[0])+speed)+'px'
+                    document.getElementById("map3").style.left=String(Number(document.getElementById("map3").style.left.split("px")[0])+speed)+'px'
+                    document.getElementById("map4").style.left=String(Number(document.getElementById("map4").style.left.split("px")[0])+speed)+'px'
+                    document.getElementById("map5").style.left=String(Number(document.getElementById("map5").style.left.split("px")[0])+speed)+'px'
+                    document.getElementById("map6").style.left=String(Number(document.getElementById("map6").style.left.split("px")[0])+speed)+'px'
+                    document.getElementById("map7").style.left=String(Number(document.getElementById("map7").style.left.split("px")[0])+speed)+'px'
+                    document.getElementById("npc1").style.left=String(Number(document.getElementById("npc1").style.left.split("px")[0])+speed)+'px'
+                    document.getElementById("npc2").style.left=String(Number(document.getElementById("npc2").style.left.split("px")[0])+speed)+'px'
+                     document.getElementById("npc3").style.left=String(Number(document.getElementById("npc3").style.left.split("px")[0])+speed)+'px'
+                    document.getElementById("hat").style.width="45px"
+                    document.getElementById("hat").style.left="45.5%"
+                }
+                if (atualKey=="D" || atualKey=="ARROWRIGHT"){
+                    atualKey="D"
+                    roupa.style.left="44.5%"
+                    if(char.src.indexOf("Sprites/Direita.gif")==-1){ char.src="Sprites/Direita.gif"}
+                    if(roupa.src.indexOf("Sprites/Roupas/Roupa"+roupaIndex+"Direita.gif")==-1){roupa.src="Sprites/Roupas/Roupa"+roupaIndex+"Direita.gif"}
+                    document.getElementById("map").style.left=String(Number(document.getElementById("map").style.left.split("px")[0])-speed)+'px'
+                    document.getElementById("map2").style.left=String(Number(document.getElementById("map2").style.left.split("px")[0])-speed)+'px'
+                    document.getElementById("map3").style.left=String(Number(document.getElementById("map3").style.left.split("px")[0])-speed)+'px'
+                    document.getElementById("map4").style.left=String(Number(document.getElementById("map4").style.left.split("px")[0])-speed)+'px'
+                    document.getElementById("map5").style.left=String(Number(document.getElementById("map5").style.left.split("px")[0])-speed)+'px'
+                    document.getElementById("map6").style.left=String(Number(document.getElementById("map6").style.left.split("px")[0])-speed)+'px'
+                    document.getElementById("map7").style.left=String(Number(document.getElementById("map7").style.left.split("px")[0])-speed)+'px'
+                    document.getElementById("npc1").style.left=String(Number(document.getElementById("npc1").style.left.split("px")[0])-speed)+'px'
+                     document.getElementById("npc2").style.left=String(Number(document.getElementById("npc2").style.left.split("px")[0])-speed)+'px'
+                    document.getElementById("npc3").style.left=String(Number(document.getElementById("npc3").style.left.split("px")[0])-speed)+'px'
+                    document.getElementById("hat").style.width="45px"
+                    document.getElementById("hat").style.left="45.5%"
+                }
+                if (atualKey=="S" || atualKey=="ARROWDOWN"){
+                    atualKey="S"
+                    roupa.style.left="44.5%"
+                    if(char.src.indexOf("Sprites/Direita.gif")==-1){ char.src="Sprites/Direita.gif"}
+                     if(roupa.src.indexOf("Sprites/Roupas/Roupa"+roupaIndex+"Direita.gif")==-1){roupa.src="Sprites/Roupas/Roupa"+roupaIndex+"Direita.gif"}
+                    document.getElementById("map").style.bottom=String(Number(document.getElementById("map").style.bottom.split("px")[0])+speed)+'px'
+                    document.getElementById("map2").style.bottom=String(Number(document.getElementById("map2").style.bottom.split("px")[0])+speed)+'px'
+                    document.getElementById("map3").style.bottom=String(Number(document.getElementById("map3").style.bottom.split("px")[0])+speed)+'px'
+                    document.getElementById("map4").style.bottom=String(Number(document.getElementById("map4").style.bottom.split("px")[0])+speed)+'px'
+                     document.getElementById("map5").style.bottom=String(Number(document.getElementById("map5").style.bottom.split("px")[0])+speed)+'px'
+                     document.getElementById("map6").style.bottom=String(Number(document.getElementById("map6").style.bottom.split("px")[0])+speed)+'px'
+                      document.getElementById("map7").style.bottom=String(Number(document.getElementById("map7").style.bottom.split("px")[0])+speed)+'px'
+                    document.getElementById("npc1").style.bottom=String(Number(document.getElementById("npc1").style.bottom.split("px")[0])+speed)+'px'
+                    document.getElementById("npc2").style.bottom=String(Number(document.getElementById("npc2").style.bottom.split("px")[0])+speed)+'px'
+                    document.getElementById("npc3").style.bottom=String(Number(document.getElementById("npc3").style.bottom.split("px")[0])+speed)+'px'
+                    document.getElementById("hat").style.width="45px"
+                    document.getElementById("hat").style.left="45.5%"
+                }
+                if (atualKey=="W" || atualKey=="ARROWUP"){
+                    atualKey="W"
+                    roupa.style.left="44.5%"
+                    if(char.src.indexOf("Sprites/Direita.gif")==-1){ char.src="Sprites/Direita.gif"}
+                     if(roupa.src.indexOf("Sprites/Roupas/Roupa"+roupaIndex+"Direita.gif")==-1){roupa.src="Sprites/Roupas/Roupa"+roupaIndex+"Direita.gif"}
+                    document.getElementById("map").style.bottom=String(Number(document.getElementById("map").style.bottom.split("px")[0])-speed)+'px'
+                    document.getElementById("map2").style.bottom=String(Number(document.getElementById("map2").style.bottom.split("px")[0])-speed)+'px'
+                    document.getElementById("map3").style.bottom=String(Number(document.getElementById("map3").style.bottom.split("px")[0])-speed)+'px'
+                     document.getElementById("map4").style.bottom=String(Number(document.getElementById("map4").style.bottom.split("px")[0])-speed)+'px'
+                     document.getElementById("map5").style.bottom=String(Number(document.getElementById("map5").style.bottom.split("px")[0])-speed)+'px'
+                     document.getElementById("map6").style.bottom=String(Number(document.getElementById("map6").style.bottom.split("px")[0])-speed)+'px'
+                     document.getElementById("map7").style.bottom=String(Number(document.getElementById("map7").style.bottom.split("px")[0])-speed)+'px'
+                    document.getElementById("npc1").style.bottom=String(Number(document.getElementById("npc1").style.bottom.split("px")[0])-speed)+'px'
+                    document.getElementById("npc2").style.bottom=String(Number(document.getElementById("npc2").style.bottom.split("px")[0])-speed)+'px'
+                     document.getElementById("npc3").style.bottom=String(Number(document.getElementById("npc3").style.bottom.split("px")[0])-speed)+'px'
+                    document.getElementById("hat").style.width="45px"
+                    document.getElementById("hat").style.left="45.5%"
+                }
+                if (atualKey=="E" && tasks[0]==1){
+                    document.getElementById("task1").style.visibility="visible"
+                }
+                if (atualKey=="E" && tasks[1]==1){
+                    document.getElementById("task2").style.visibility="visible"
+                }
+            })
+            window.addEventListener("keyup",(e)=>{
+                char.src="Sprites/Idle.gif"
+                roupa.src="Sprites/Roupas/Roupa"+roupaIndex+"Idle.gif"
+                roupa.style.left="45%"
+                roupa.style.top="45%"
+                roupa.style.scale=1
+                document.getElementById("hat").style.width="60px"
+                document.getElementById("hat").style.left="45%"
+                roupa.style.width="65px"
+            })
+            window.setInterval(()=>{
+                    if(color=="0.5" && color !="0.6"){
+                        char.style.filter="hue-rotate("+"0"+"deg) grayscale(1)"
+                        document.getElementById("perca").style.filter="hue-rotate("+"0"+"deg) brightness(1) contrast(1) grayscale(1)"
+                        document.getElementById("task1").style.filter="hue-rotate("+"0"+"deg) grayscale(1)"
+                    }else{
+                        if (color=="0.6"){
+                             document.getElementById("task1").style.filter="hue-rotate("+corAtual+"deg)"
+                             document.getElementById("perca").style.filter="hue-rotate("+corAtual+"deg) brightness(1) contrast(1)"
+                        }else{
+                            char.style.filter="hue-rotate("+color+"deg)"
+                            document.getElementById("perca").style.filter="hue-rotate("+color+"deg) brightness(1) contrast(1)"
+                            document.getElementById("task1").style.filter="hue-rotate("+color+"deg)"
+                        }
+                    }
+                document.getElementById("hat").src="Sprites/Acessorios/hat"+hat+".png"
+                document.getElementById("hat").style.filter="hue-rotate("+HatColor+"deg)"
+                document.getElementById("pontoScreen").innerText="🪙"+localStorage.getItem("pontos")
+                let PlayerX=Number(document.getElementById("map").style.left.split("px")[0])
+                let PlayerY=Number(document.getElementById("map").style.bottom.split("px")[0])
+                let repelir=speed*1.5
+                document.getElementById("poScreen").innerText="X:"+PlayerX+" "+"Y:"+PlayerY
+                if(PlayerX>hitbox1[0] && PlayerX<hitbox1[1] && PlayerY>hitbox1[2] && PlayerY<hitbox1[3]){
+                      speed=speed*-2
+                      window.setTimeout(()=>{
+                          speed=speed*-1
+                          speed=speed/2
+                      },1)
+                    
+                }
+                if(PlayerX>hitbox2[0] && PlayerX<hitbox2[1] && PlayerY>hitbox2[2] && PlayerY<hitbox2[3]){
+                      speed=speed*-2
+                      window.setTimeout(()=>{
+                          speed=speed*-1
+                          speed=speed/2
+                      },1)
+                    
+                }
+                if(PlayerX<hitbox3[0] && PlayerX>hitbox3[1] && PlayerY>hitbox3[2] && PlayerY<hitbox3[3]){
+                      speed=speed*-2
+                      window.setTimeout(()=>{
+                          speed=speed*-1
+                          speed=speed/2
+                      },1)
+                    
+                }
+                if(PlayerX<hitbox4[0] && PlayerX>hitbox4[1] && PlayerY>hitbox4[2] && PlayerY<hitbox4[3]){
+                      speed=speed*-2
+                      window.setTimeout(()=>{
+                          speed=speed*-1
+                          speed=speed/2
+                      },1)
+                    
+                }
+                if(PlayerX<hitbox5[0] && PlayerX>hitbox5[1] && PlayerY>hitbox5[2] && PlayerY<hitbox5[3]){
+                      speed=speed*-2
+                      window.setTimeout(()=>{
+                          speed=speed*-1
+                          speed=speed/2
+                      },1)
+                    
+                }
+                if(PlayerX<hitbox6[0] && PlayerX>hitbox6[1] && PlayerY>hitbox6[2] && PlayerY<hitbox6[3]){
+                      speed=speed*-2
+                      window.setTimeout(()=>{
+                          speed=speed*-1
+                          speed=speed/2
+                      },1)
+                    
+                }
+                if(PlayerX<hitbox7[0] && PlayerX>hitbox7[1] && PlayerY>hitbox7[2] && PlayerY<hitbox7[3]){
+                      speed=speed*-2
+                      window.setTimeout(()=>{
+                          speed=speed*-1
+                          speed=speed/2
+                      },1)
+                    
+                }
+                if(PlayerX<hitbox8[0] && PlayerX>hitbox8[1] && PlayerY>hitbox8[2] && PlayerY<hitbox8[3]){
+                      speed=speed*-2
+                      window.setTimeout(()=>{
+                          speed=speed*-1
+                          speed=speed/2
+                      },1)
+                    
+                }
+                if(PlayerX<hitbox8[0] && PlayerX>hitbox8[1] && PlayerY>hitbox8[2] && PlayerY<hitbox8[3]){
+                      speed=speed*-2
+                      window.setTimeout(()=>{
+                          speed=speed*-1
+                          speed=speed/2
+                      },1)
+                    
+                }
+                if(PlayerX<hitbox9[0] && PlayerX>hitbox9[1] && PlayerY>hitbox9[2] && PlayerY<hitbox9[3]){
+                      speed=speed*-2
+                      window.setTimeout(()=>{
+                          speed=speed*-1
+                          speed=speed/2
+                      },1)
+                    
+                }
+                if(PlayerX<hitbox10[0] && PlayerX>hitbox10[1] && PlayerY>hitbox10[2] && PlayerY<hitbox10[3]){
+                      speed=speed*-2
+                      window.setTimeout(()=>{
+                          speed=speed*-1
+                          speed=speed/2
+                      },1)
+                    
+                }
+                if(PlayerX<hitbox11[0] && PlayerX>hitbox11[1] && PlayerY>hitbox11[2] && PlayerY<hitbox11[3]){
+                      speed=speed*-2
+                      window.setTimeout(()=>{
+                          speed=speed*-1
+                          speed=speed/2
+                      },1)
+                    
+                }
+                if(PlayerX<hitbox12[0] && PlayerX>hitbox12[1] && PlayerY>hitbox12[2] && PlayerY<hitbox12[3]){
+                      speed=speed*-2
+                      window.setTimeout(()=>{
+                          speed=speed*-1
+                          speed=speed/2
+                      },1)
+                    
+                }
+                if(PlayerX<hitbox13[0] && PlayerX>hitbox13[1] && PlayerY>hitbox13[2] && PlayerY<hitbox13[3]){
+                      speed=speed*-2
+                      window.setTimeout(()=>{
+                          speed=speed*-1
+                          speed=speed/2
+                      },1)
+                    
+                }
+                if(PlayerX<hitbox14[0] && PlayerX>hitbox14[1] && PlayerY>hitbox14[2] && PlayerY<hitbox14[3]){
+                      speed=speed*-2
+                      window.setTimeout(()=>{
+                          speed=speed*-1
+                          speed=speed/2
+                      },1)
+                    
+                }
+                if(PlayerX<hitbox15[0] && PlayerX>hitbox15[1] && PlayerY>hitbox15[2] && PlayerY<hitbox15[3]){
+                      speed=speed*-2
+                      window.setTimeout(()=>{
+                          speed=speed*-1
+                          speed=speed/2
+                      },1)
+                    
+                }
+                if(PlayerX<hitbox16[0] && PlayerX>hitbox16[1] && PlayerY>hitbox16[2] && PlayerY<hitbox16[3]){
+                      speed=speed*-2
+                      window.setTimeout(()=>{
+                          speed=speed*-1
+                          speed=speed/2
+                      },1)
+                    
+                }
+                if(PlayerX<hitbox17[0] && PlayerX>hitbox17[1] && PlayerY>hitbox17[2] && PlayerY<hitbox17[3]){
+                      speed=speed*-2
+                      window.setTimeout(()=>{
+                          speed=speed*-1
+                          speed=speed/2
+                      },1)
+                    
+                }
+                if(PlayerX<hitbox18[0] && PlayerX>hitbox18[1] && PlayerY>hitbox18[2] && PlayerY<hitbox18[3]){
+                      speed=speed*-2
+                      window.setTimeout(()=>{
+                          speed=speed*-1
+                          speed=speed/2
+                      },1)
+                    
+                }
+                if(PlayerX<hitbox19[0] && PlayerX>hitbox19[1] && PlayerY>hitbox19[2] && PlayerY<hitbox19[3]){
+                      speed=speed*-2
+                      window.setTimeout(()=>{
+                          speed=speed*-1
+                          speed=speed/2
+                      },1)
+                    
+                }
+                if(PlayerX<hitbox20[0] && PlayerX>hitbox20[1] && PlayerY>hitbox20[2] && PlayerY<hitbox20[3]){
+                      speed=speed*-2
+                      window.setTimeout(()=>{
+                          speed=speed*-1
+                          speed=speed/2
+                      },1)
+                    
+                }
+                if(PlayerX<hitbox21[0] && PlayerX>hitbox21[1] && PlayerY>hitbox21[2] && PlayerY<hitbox21[3]){
+                      speed=speed*-2
+                      window.setTimeout(()=>{
+                          speed=speed*-1
+                          speed=speed/2
+                      },1)
+                    
+                }
+                if(PlayerX>task1[0] && PlayerX<task1[1] && PlayerY>task1[2] && PlayerY<task1[3]){
+                    console.log("TASK")
+                    document.getElementById("map").src="Sprites/cafeteriaTask1.png"
+                    tasks[0]=1
+                }else{
+                    tasks[0]=0
+                    document.getElementById("map").src="Sprites/cafeteria.png"
+                }
+                if(PlayerX<task2[0] && PlayerX>task2[1] && PlayerY>task2[2] && PlayerY<task2[3]){
+                    console.log("TASK")
+                    document.getElementById("map2").src="Sprites/armasTask2.png"
+                    tasks[1]=1
+                }else{
+                    tasks[1]=0
+                    document.getElementById("map2").src="Sprites/armas.png"
+                }
+            },0)
+            let randomX=0
+            let randomY=0
+            let randomX2=0
+            let randomY2=0
+            let Negative=1
+            let Negative2=1
+            let npc2=document.getElementById("npc2")
+            let npc3=document.getElementById("npc3")
+            let time=1
+            npc1.style.filter="hue-rotate("+Math.random()*360+"deg) brightness(1) contrast(1)"
+            npc2.style.filter="hue-rotate("+Math.random()*360+"deg) brightness(1) contrast(1)"
+            npc3.style.filter="hue-rotate("+Math.random()*360+"deg) brightness(1) contrast(1)"
+            randomX=Math.random()*1000
+            randomY=Math.random()*1000
+            randomX2=Math.random()*1000
+            randomY2=Math.random()*1000
+            window.setInterval(()=>{
+                let negarandom=Math.random()
+                let negarandom2=Math.random()
+                time=Math.random()
+                if(negarandom>0.5){
+                    Negative=1
+                }else{
+                    Negative=-1
+                }
+                if(negarandom2>0.5){
+                    Negative2=1
+                }else{
+                    Negative2=-1
+                }
+                randomX=Math.random()*1000*Negative
+                randomY=Math.random()*1000*Negative2
+                randomX2=Math.random()*1000*Negative2
+                randomY2=Math.random()*1000*Negative
+            },time*1000)
+            let impostor=true
+            let imposterActor=false
+            let actualTask=[250,-760]
+            let actualTask2=[-1850,-550]
+            let contador=0
+            let contador2=0
+            let nicks=["Veteran_god","Impostonator","bigCrewate224","smallImpostor222","Trollator2018","Idk226","Best2020","Winner125","EndYear999","TripleNum333","Master31415_top","big Chese","WantWin999","Nostalgic000","fernando_mineblox","unnamed2020","NewYear2020","Dude","Lovamongus314","Strawait542","CreatGiver213","fanamongus999","NotCrewate2019","capitain","qwerty_amongus"]
+            let rName1=Math.round(Math.random()*nicks.length)
+            let rName2=Math.round(Math.random()*nicks.length)
+            let rName3=Math.round(Math.random()*nicks.length)
+            let path1=[250,-760,-1850,-550,-2990,100,-1850,-550,250,-760,-50,1550,-50,2140,1170,2140,-50,2140,-50,1550,250,-760]
+            let rHat1=Math.round(Math.random()*11)
+            let rHat2=Math.round(Math.random()*11)
+            let rHat3=Math.round(Math.random()*11)
+            document.getElementById("hatNpc1").src="Sprites/Acessorios/hat"+rHat1+".png"
+             document.getElementById("hatNpc1").style.scale="0.85"
+            document.getElementById("hatNpc2").src="Sprites/Acessorios/hat"+rHat2+".png"
+             document.getElementById("hatNpc2").style.scale="0.85"
+            document.getElementById("hatNpc3").src="Sprites/Acessorios/hat"+rHat3+".png"
+             document.getElementById("hatNpc3").style.scale="0.85"
+             document.getElementById("nickNpc").innerText=nicks[rName1]
+             document.getElementById("nickNpc2").innerText=nicks[rName2]
+             document.getElementById("nickNpc3").innerText=nicks[rName3]
+            window.setInterval(()=>{
+                contador=contador+2
+                if(contador>21){contador=0}
+                actualTask[0]=path1[contador]
+                actualTask[1]=path1[contador+1]
+            
+            },6000)
+            window.setInterval(()=>{
+                contador2=contador2+2
+                if(contador2>21){contador2=0}
+                actualTask2[0]=path1[contador2]
+                actualTask2[1]=path1[contador2+1]
+            
+            },10000)
+            window.setInterval(()=>{
+                if (impostor==true){
+                    if(Math.random()>0.5){imposterActor=true}else{imposterActor=false}
+                }
+            },2000)
+            window.setInterval(()=>{
+                let npc1X=Number(document.getElementById("npc1").style.left.split("px")[0])
+                let npc1Y=Number(document.getElementById("npc1").style.bottom.split("px")[0])
+                let tX=window.innerWidth*0.45
+                let tY=(window.innerHeight*0.55)-90
+                document.getElementById("nickNpc").style.left=String(Number(npc1X))+"px"
+                document.getElementById("nickNpc").style.bottom=String(Number(npc1Y+50))+"px"
+                document.getElementById("hatNpc1").style.left=String(Number(npc1X))+"px"
+                document.getElementById("hatNpc1").style.bottom=String(Number(npc1Y-10))+"px"
+                if(imposterActor==true){tY=(window.innerHeight*0.55)-90;tX=window.innerWidth*0.45}else{
+                    tX=randomX;tY=randomY
+                }
+                if(npc1X>tX-55 && npc1X<tX+55 && npc1Y<tY+90 && npc1Y>tY-90 && impostor==true && imposterActor==true){char.style.opacity="0%";lose()}
+                if(npc1X<tX){
+                    document.getElementById("npc1").style.left=String(Number(npc1X+1))+"px"
+                    if(document.getElementById("npc1").src.indexOf("Sprites/Direita.gif")==-1){
+                        document.getElementById("npc1").src="Sprites/Direita.gif"
+                    }
+                }else{
+                    document.getElementById("npc1").style.left=String(Number(npc1X-1))+"px"
+                    if(document.getElementById("npc1").src.indexOf("Sprites/Esquerda.gif")==-1){
+                        document.getElementById("npc1").src="Sprites/Esquerda.gif"
+                    }
+                }
+               if(npc1Y<tY){
+                    document.getElementById("npc1").style.bottom=String(Number(npc1Y+1))+"px"
+   
+                }else{
+                    document.getElementById("npc1").style.bottom=String(Number(npc1Y-1))+"px"
+
+               }
+
+            },5)
+            window.setInterval(()=>{
+                let npc2X=Number(document.getElementById("npc2").style.left.split("px")[0])
+                let npc2Y=Number(document.getElementById("npc2").style.bottom.split("px")[0])
+                let tX=Number(document.getElementById("map").style.left.split("px")[0])+actualTask[0]
+                let tY=Number(document.getElementById("map").style.bottom.split("px")[0])+actualTask[1]
+                document.getElementById("nickNpc2").style.left=String(Number(npc2X))+"px"
+                document.getElementById("nickNpc2").style.bottom=String(Number(npc2Y+50))+"px"
+                 document.getElementById("hatNpc2").style.left=String(Number(npc2X))+"px"
+                document.getElementById("hatNpc2").style.bottom=String(Number(npc2Y-10))+"px"
+                console.log("task pos: "+tX+" "+tY+" My pos: "+ npc2X+" "+npc2Y)
+                if(npc2X<tX){
+                    document.getElementById("npc2").style.left=String(Number(npc2X+1))+"px"
+                    if(document.getElementById("npc2").src.indexOf("Sprites/Direita.gif")==-1){
+                        document.getElementById("npc2").src="Sprites/Direita.gif"
+                    }
+                }else{
+                    document.getElementById("npc2").style.left=String(Number(npc2X-1))+"px"
+                    if(document.getElementById("npc2").src.indexOf("Sprites/Esquerda.gif")==-1){
+                        document.getElementById("npc2").src="Sprites/Esquerda.gif"
+                    }
+                }
+               if(npc2Y<tY){
+                    document.getElementById("npc2").style.bottom=String(Number(npc2Y+1))+"px"
+   
+                }else{
+                    document.getElementById("npc2").style.bottom=String(Number(npc2Y-1))+"px"
+
+               }
+
+            },5)
+            window.setInterval(()=>{
+                let npc3X=Number(document.getElementById("npc3").style.left.split("px")[0])
+                let npc3Y=Number(document.getElementById("npc3").style.bottom.split("px")[0])
+                let tX=Number(document.getElementById("map").style.left.split("px")[0])+actualTask2[0]
+                let tY=Number(document.getElementById("map").style.bottom.split("px")[0])+actualTask2[1]
+                document.getElementById("nickNpc3").style.left=String(Number(npc3X))+"px"
+                document.getElementById("nickNpc3").style.bottom=String(Number(npc3Y+50))+"px"
+                document.getElementById("hatNpc3").style.left=String(Number(npc3X))+"px"
+                document.getElementById("hatNpc3").style.bottom=String(Number(npc3Y-10))+"px"
+                if(npc3X<tX){
+                    document.getElementById("npc3").style.left=String(Number(npc3X+1))+"px"
+                    if(document.getElementById("npc3").src.indexOf("Sprites/Direita.gif")==-1){
+                        document.getElementById("npc3").src="Sprites/Direita.gif"
+                    }
+                }else{
+                    document.getElementById("npc3").style.left=String(Number(npc3X-1))+"px"
+                    if(document.getElementById("npc3").src.indexOf("Sprites/Esquerda.gif")==-1){
+                        document.getElementById("npc3").src="Sprites/Esquerda.gif"
+                    }
+                }
+               if(npc2Y<tY){
+                    document.getElementById("npc3").style.bottom=String(Number(npc3Y+1))+"px"
+   
+                }else{
+                    document.getElementById("npc3").style.bottom=String(Number(npc3Y-1))+"px"
+
+               }
+
+            },5)
+            let corAtual=0
+            window.setInterval(()=>{
+                    let rcor=Math.random()*360
+                    if(color=="0.6"){
+                        corAtual=corAtual+12.5
+                        if(corAtual>360){corAtual=0}
+                        char.style.filter="hue-rotate("+corAtual+"deg)"
+                    }else{
+
+                    }
+                },50)
+            function lose(){
+                window.setTimeout(()=>{
+                    document.getElementById("perca").style.visibility="Visible"
+                },2000)
+            }
+            function concluirTask1(recompensa){
+                document.getElementById("task1").style.visibility="hidden"
+                console.log("+10 pontos")
+                localStorage.setItem("pontos",String(Number(Number(pontos)+recompensa)))
+                pontos=localStorage.getItem("pontos")
+            }
+            function concluirTask2(recompensa){
+                document.getElementById("task2").style.visibility="hidden"
+                console.log("+10 pontos")
+                localStorage.setItem("pontos",String(Number(Number(pontos)+recompensa)))
+                pontos=localStorage.getItem("pontos")
+            }
+        </script>
+    </body>
+</html>
